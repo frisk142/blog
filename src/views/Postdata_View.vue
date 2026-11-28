@@ -7,8 +7,11 @@
            <h1>{{ title }}</h1>
            <div class="content" v-html="htmlContent"></div>
        </div>
-     </BlogLinecard>
-     <MusicPlayer/>
+      </BlogLinecard>
+      <div class="right-sidebar">
+       <MusicPlayer v-bind="musicconfig"/>
+       <profileComponent v-bind="profilecardconfig"/>
+      </div>
     </div>
    </div>
 </template>
@@ -20,6 +23,7 @@ import { getArticleData } from '@/data/home_data'
 import MarkdownIt from 'markdown-it'
 import BlogLinecard from '@/components/Blog-Linecard.vue'
 import MusicPlayer from '@/components/MusicPlayer.vue'
+import profileComponent from '@/components/profile-component.vue'
 import "../assets/fonts/fonts.css"
 
 const route = useRoute()
@@ -53,8 +57,15 @@ const BlogLinecardconfig = {
     padding: "0"
 }
 
+const musicconfig = {
+    width: '100%'
+}
 
+const profilecardconfig = {
+    width: "400px",
+    height: "400px" ,
 
+}
 
 console.log ("当前slug:", route.params.slug)
 console.log ("当前type:", route.params.type)
@@ -71,12 +82,11 @@ console.log ("当前type:", route.params.type)
   padding: 30px 2rem 2rem;
   max-width: 1400px;
   margin: 0 auto;
-
-
 }
 
 .row-a {
     display: grid;
+    align-items: start;
     grid-template-columns: minmax(0, 900px) 400px;
     gap: 2rem;
     justify-content:  center;
@@ -90,7 +100,6 @@ console.log ("当前type:", route.params.type)
     height: 400px;
     object-fit: cover;
     border-radius: 32px 32px 0 0;
-    overflow: hidden;
 }
 
  .scrollable {
@@ -111,7 +120,7 @@ console.log ("当前type:", route.params.type)
     padding: 2rem 1.5rem;
 }
 
-.content :deep(h1)
+.content :deep(h1),
 .content :deep(h2){
     border-bottom: 1px solid rgba(255,255,255,0.2);
     padding-bottom: 0.5rem;
@@ -121,6 +130,15 @@ console.log ("当前type:", route.params.type)
     background-color: rgba(255,255,255,0.1);
     padding: 2px 6px;
     border-radius: 4px;
+}
+
+.right-sidebar {
+    display: flex;
+    position: sticky;
+    align-self: start;
+    flex-direction: column;
+    top: 100px;
+    gap: 40px;
 }
 
 .font-tetx {
