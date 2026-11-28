@@ -21,8 +21,8 @@
         @input="adjustVolume"
         class="volume-slider"
        />
-    </div>
 
+    </div>
    </div>
   </div>
 
@@ -33,6 +33,7 @@
     class="playlist-item"
     @click="playsong(song)"
   >
+
   <span>{{ song.title }}</span>
     </div>
   </div>
@@ -49,6 +50,7 @@
     :value="currentTime"
     @input="seekTo"
     />
+
     <span class="Time-duration ">{{ formatTime(duration) }}</span>
   </div>
 </div>
@@ -118,7 +120,8 @@ const showVolumeBar = () => {
   backdrop-filter: blur(10px);
   border-radius: 32px;
   width: 90%;
-  max-width: 600px;
+  max-width: 400px;
+  box-sizing: border-box;
   box-shadow: 0 8px 32px rgba(0,0,0,0.2);
   color: white;
   margin: 0 auto;
@@ -133,8 +136,9 @@ const showVolumeBar = () => {
 
 .music-icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 10px;
   gap: 30px;
 }
 
@@ -151,7 +155,8 @@ const showVolumeBar = () => {
 
 .music-progress {
   display: flex;
-  width: 300px;
+  width: 100%;
+  max-width: 300px;
   gap: 12px;
   align-items: center;
   border-radius: 50px;
@@ -216,7 +221,6 @@ const showVolumeBar = () => {
 
 
 .volume-slider-container {
-  transform: rotate(-90deg);
   position: absolute;
   bottom: 100%;
   left: 50%;

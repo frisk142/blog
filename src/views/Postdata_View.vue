@@ -1,5 +1,5 @@
 <template>
-   <div ref="contentRightScroll" class="scrollable">
+   <div class="post-layout">
     <div class="row-a">
      <BlogLinecard v-bind="BlogLinecardconfig">
       <img class="showimg" :src="coverImg" alt="文章封面" v-if="coverImg" />
@@ -48,11 +48,12 @@ onMounted(async () => {
 
 const BlogLinecardconfig = {
     position: 'relative',
-    zIndex: "999",
     hoverable: false,
     margin: "0 auto",
     padding: "0"
 }
+
+
 
 
 console.log ("当前slug:", route.params.slug)
@@ -63,9 +64,20 @@ console.log ("当前type:", route.params.type)
 
 <style scoped>
 
+.post-layout { 
+  display:flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px 2rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+
+
+}
+
 .row-a {
     display: grid;
-    grid-template-columns: minmax(0, 800px) 400px;
+    grid-template-columns: minmax(0, 900px) 400px;
     gap: 2rem;
     justify-content:  center;
     align-items: start;
@@ -91,8 +103,9 @@ console.log ("当前type:", route.params.type)
 
 .post-detail {
     max-width: 800px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
     margin: 0 auto;
-    padding: 2rem;
     color: rgba(0, 0, 0, 0.9);
     line-height: 1.8;
     padding: 2rem 1.5rem;
@@ -102,8 +115,8 @@ console.log ("当前type:", route.params.type)
 .content :deep(h2){
     border-bottom: 1px solid rgba(255,255,255,0.2);
     padding-bottom: 0.5rem;
-
 }
+
 .content :deep(code){
     background-color: rgba(255,255,255,0.1);
     padding: 2px 6px;
@@ -113,6 +126,13 @@ console.log ("当前type:", route.params.type)
 .font-tetx {
     font-family: 'ZhouFangRi', sans-serif;
 }
+
+@media (max-width: 1000px) {
+    .post-layout{ padding: 100px 1rem 1rem; }
+    .row-a{grid-template-columns: 1fr;}
+    
+}
+
 
 
 
