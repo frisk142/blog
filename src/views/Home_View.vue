@@ -169,7 +169,6 @@ const avatarconfig = {
 
 const biliLInkCardconfig = {
   position: 'relative',
-  zIndex: '999',
   width: '20px',
   height: '20px',
   iconUrl: '/icon/bilibili.ico',
@@ -180,7 +179,6 @@ const biliLInkCardconfig = {
 
 const githubLinkconfig = {
   position: 'relative',
-  zIndex: '999',
   width: '20px',
   height: '20px',
   iconUrl: '/icon/github.svg',

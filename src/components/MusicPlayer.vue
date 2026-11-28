@@ -115,7 +115,6 @@ const showVolumeBar = () => {
 <style scoped>
 
 .MusicPlay{
-  position: relative;
   background: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(10px);
   border-radius: 32px;

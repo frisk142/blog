@@ -58,8 +58,9 @@ onUnmounted(() => {
 }
 
 .app-container {
-  height: 100vh;
-  overflow-y: auto;
+  /* height: 100vh;
+  overflow-y: auto; */
+  min-height: 100vh;
 }
 
 ::-webkit-scrollbar{
@@ -90,7 +91,6 @@ html, body{
   display: flex;
   flex-direction: column;
   min-height: 100vh; 
-  overflow: hidden;
 }
 
 .app-wrap::before{
@@ -125,7 +125,6 @@ nav a{
 
 .app-wrap > :nth-child(2) {
   flex: 1;
-  overflow: hidden;
 }
 
 nav.visible {

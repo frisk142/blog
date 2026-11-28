@@ -22,9 +22,10 @@ const MusicPlayerConfig = {
 };
 
 const profileconfig = {
+  position: 'relative',
   width: '400px',
   height: 'auto',
-  zindex: '20',
+  zIndex: '20',
 };
 </script>
 
