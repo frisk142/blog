@@ -147,7 +147,9 @@ console.log ("当前type:", route.params.type)
 
 @media (max-width: 1000px) {
     .post-layout{ padding: 100px 1rem 1rem; }
-    .row-a{grid-template-columns: 1fr;}
+    .row-a{grid-template-columns: 1fr;
+    place-items: center;
+}
     
 }
 
