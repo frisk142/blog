@@ -1,26 +1,28 @@
-<template>
- <div class="app-container">
-  <div class="app-wrap">
-    <nav
-    :class="{ visible: isVisible }">
-      <router-link to = "/">首页</router-link>
-      <router-link to = "/about">关于我</router-link>
-      <router-link to = "/test">组件测试页</router-link>
-    </nav>
+<template> 
+ <BackgroundFx/>
+  <div class="app-container">
+   <div class="app-wrap">
+     <nav
+     :class="{ visible: isVisible }">
+       <router-link to = "/">首页</router-link>
+       <router-link to = "/about">关于我</router-link>
+       <router-link to = "/test">组件测试页</router-link>
+     </nav>
     
-    <router-view v-slot="{ Component }">
-      <transition name="fade-slide" mode="out-in">
-       <keep-alive include="HomeView">
-         <component :is="Component" />
-       </keep-alive>
-      </transition>
-    </router-view>
+     <router-view v-slot="{ Component }">
+       <transition name="fade-slide" mode="out-in">
+        <keep-alive include="HomeView">
+          <component :is="Component" />
+        </keep-alive>
+       </transition>
+     </router-view>
+   </div>
   </div>
- </div>
-</template>
+  </template>
 
 <script setup>
 import {ref, onMounted, onUnmounted} from 'vue'
+import BackgroundFx from './components/BackgroundFx.vue'
 
 const isVisible = ref(false)
 
@@ -146,6 +148,6 @@ nav.visible {
 
 *{
   scrollbar-width: thin;
-  crollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
 }
 </style>
