@@ -7,7 +7,7 @@
 
 <script setup>
 import GalleryCover from '@/components/GalleryCover.vue';
-import { galleryAlbums } from '@/data/gallery_data';
+import { galleryAlbums } from '@/view_data/gallery_data';
 import { useRouter } from 'vue-router';
 
 const router = useRouter()

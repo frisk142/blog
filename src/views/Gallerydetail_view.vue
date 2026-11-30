@@ -28,7 +28,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { getAlbumDetail } from '@/data/gallery_data';
+import { getAlbumDetail } from '@/view_data/gallery_data';
 import "../assets/fonts/fonts.css"
 
 const router = useRoute()
