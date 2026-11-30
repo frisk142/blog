@@ -99,7 +99,7 @@ html, body{
   content: '';
   position: fixed;
   inset: 0;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(8, 8, 8, 0.356);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.3);
