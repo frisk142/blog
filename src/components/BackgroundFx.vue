@@ -6,11 +6,12 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const canvasRef = ref(null)
-const Color = '0, 255, 0' // 赛博绿
-
 let ctx
 let animationId
 let particles = []
+
+// 萤火虫的颜色，稍微偏一点点黄绿，更有真实感
+const Color = '180, 255, 150' 
 
 const resize = () => {
   if (!canvasRef.value) return
@@ -29,41 +30,41 @@ onMounted(() => {
     particles.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 1,
-      vy: (Math.random() - 0.5) * 1,
-      size: Math.random() * 2 + 1
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      size: Math.random() * 2.5 + 1,
+      alpha: Math.random(),
+      alphaSpeed: (Math.random() * 0.02) + 0.005
     })
   }
 
   const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-    particles.forEach((p, i) => {
+    particles.forEach((p) => {
+      p.vx += (Math.random() - 0.5) * 0.05
+      p.vy += (Math.random() - 0.5) * 0.05
+      
+      p.vx = Math.max(-1, Math.min(1, p.vx))
+      p.vy = Math.max(-1, Math.min(1, p.vy))
+
       p.x += p.vx
       p.y += p.vy
 
       if (p.x < 0 || p.x > canvas.width) p.vx *= -1
       if (p.y < 0 || p.y > canvas.height) p.vy *= -1
 
+      p.alpha += p.alphaSpeed
+      if (p.alpha > 1 || p.alpha < 0.1) {
+        p.alphaSpeed *= -1
+      }
+
       ctx.beginPath()
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(${Color}, 0.8)`
-      ctx.shadowBlur = 10
-      ctx.shadowColor = `rgba(${Color}, 1)`
+      ctx.fillStyle = `rgba(${Color}, ${p.alpha})` 
+      ctx.shadowBlur = 20
+      ctx.shadowColor = `rgba(${Color}, ${p.alpha})`
       ctx.fill()
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j]
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y)
-        if (dist < 120) {
-          ctx.beginPath()
-          ctx.moveTo(p.x, p.y)
-          ctx.lineTo(p2.x, p2.y)
-          ctx.strokeStyle = `rgba(${Color}, ${1 - dist / 120})`
-          ctx.lineWidth = 1
-          ctx.stroke()
-        }
-      }
     })
 
     animationId = requestAnimationFrame(draw)
