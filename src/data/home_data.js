@@ -1,7 +1,7 @@
 
-const BlogImagesModules = import.meta.glob("@/assets/blog_images/*.{png,jpg,jpeg,webp}",{ eager: true })
-const BlogImagesOneModules = import.meta.glob("@/assets/blog_imagesone/*.{png,jpg,jpeg,webp}",{ eager: true })
-const ShowImagesModules = import.meta.glob("@/assets/show_images/*.{png,jpg,jpeg,webp}",{ eager: true })
+const BlogImagesModules = import.meta.glob("@/assets/Images/blog_images/*.{png,jpg,jpeg,webp}",{ eager: true })
+const BlogImagesOneModules = import.meta.glob("@/assets/Images/blog_imagesone/*.{png,jpg,jpeg,webp}",{ eager: true })
+const ShowImagesModules = import.meta.glob("@/assets/Images/show_images/*.{png,jpg,jpeg,webp}",{ eager: true })
 const ShowImgMdFileModules = import.meta.glob('@/content/posts/*.md', { eager:true , query: '?raw', import: 'default'})
 const BlogImgoneMdFileModules = import.meta.glob('@/content/posts-2/*.md',{ eager:true , query: '?raw', import: 'default'})
 
