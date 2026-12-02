@@ -12,6 +12,7 @@
 <script setup>
 import BlogCard from '../components/Blog-Card.vue';
 import { ProFile } from '@/config/ProFile.js';
+import markdownIt from 'markdown-it';
 import "../assets/fonts/fonts.css"
 
 
@@ -45,7 +46,7 @@ import "../assets/fonts/fonts.css"
   font-family: "ZhouFangRi", sans-serif;
   padding: 24px;
   overflow: auto;
-  color: #333;
+  color: #fcfcfc;
   display: flex;
   flex-direction: column;
   justify-content: center;
