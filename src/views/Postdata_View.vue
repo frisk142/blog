@@ -1,6 +1,6 @@
 <template>
    <div class="post-layout">
-    <div class="row-a">
+    <div class="row-a" v-if="article">
      <BlogLinecard v-bind="BlogLinecardconfig">
       <img class="showimg" :src="coverImg" alt="文章封面" v-if="coverImg" />
        <div class="post-detail">
@@ -13,42 +13,39 @@
        <profileComponent v-bind="profilecardconfig"/>
       </div>
     </div>
-   </div>
+
+
+    <div v-else class="not-found">
+        <p>文章不存在，可能已被删除或移至其他位置。</p>
+        <button @click="$router.push('/')">返回首页</button>
+    </div>
+ </div>
 </template>
 
 <script setup>
-import { ref, onMounted, } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getArticleData } from '@/view_data/home_data'
-import MarkdownIt from 'markdown-it'
 import BlogLinecard from '@/components/Blog-Linecard.vue'
 import MusicPlayer from '@/components/MusicPlayer.vue'
 import profileComponent from '@/components/profile-component.vue'
+import { useMarkdown } from '@/composables/useMarkdown.js'
 import "../assets/fonts/fonts.css"
 
 const route = useRoute()
-const md = new MarkdownIt() 
 
-const title = ref('')
-const htmlContent = ref('')
-const coverImg = ref('')
-
-onMounted(async () => {
+const article = computed(() => {
     const slug = route.params.slug
     const type = route.params.type
-
-    const article = getArticleData(type, slug)
-    console.log ("article", article)
-
-    if (article) {
-        htmlContent.value = md.render(article.content)
-        title.value = article.slug
-        coverImg.value = article.cover
-    } else {
-        htmlContent.value = '<h1>文章不存在</h1>'
-    }
-
+    const cover = route.params.cover
+    return getArticleData(type, slug, cover)
 })
+
+const title = computed (() => article.value?.slug || '未知文章')
+const coverImg = computed (() => article.value?.cover || '')
+
+const rawContent = computed(() => article.value?.content || '')
+const htmlContent = useMarkdown(rawContent)
 
 const BlogLinecardconfig = {
     position: 'relative',
@@ -68,7 +65,9 @@ const profilecardconfig = {
 }
 
 console.log ("当前slug:", route.params.slug)
+console.log ("当前coverimg:", route.params.coverImg)
 console.log ("当前type:", route.params.type)
+console.log ("当前文章数据:", article.value)
 
 
 </script>
