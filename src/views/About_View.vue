@@ -6,18 +6,32 @@
     <div class="card-text">
       {{ ProFile.name }}
     </div>
+    <html v-html="htmlContent"></html>
   </BlogCard>
 </template>
 
 <script setup>
+import { ref, onMounted, computed } from 'vue';
 import BlogCard from '../components/Blog-Card.vue';
+import { profilePosts } from '@/view_data/profile_data.js';
+import { useMarkdown } from '@/composables/useMarkdown.js';
 import { ProFile } from '@/config/ProFile.js';
-import markdownIt from 'markdown-it';
 import "../assets/fonts/fonts.css"
 
+const profilePostsData = profilePosts;
 
+const title = computed(() => {
+  return profilePosts[0].slug || '未知文章';
+});
+
+const rawContent = computed(() => {
+  return profilePosts[0].md|| '';
+});
+
+const htmlContent = useMarkdown(rawContent);
 
 </script>
+
 
 <style scoped>
 .about-card {
