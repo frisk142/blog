@@ -3,10 +3,9 @@
     <div class="images">
       <img :src="ProFile.Profile_img" alt="About Image">
     </div>
-    <div class="card-text">
-      {{ ProFile.name }}
+    <div class="content-wrapper">
+      <div v-html="htmlContent" class="md-text"></div>
     </div>
-    <html v-html="htmlContent"></html>
   </BlogCard>
 </template>
 
@@ -17,12 +16,6 @@ import { profilePosts } from '@/view_data/profile_data.js';
 import { useMarkdown } from '@/composables/useMarkdown.js';
 import { ProFile } from '@/config/ProFile.js';
 import "../assets/fonts/fonts.css"
-
-const profilePostsData = profilePosts;
-
-const title = computed(() => {
-  return profilePosts[0].slug || '未知文章';
-});
 
 const rawContent = computed(() => {
   return profilePosts[0].md|| '';
@@ -36,6 +29,7 @@ const htmlContent = useMarkdown(rawContent);
 <style scoped>
 .about-card {
   display: grid;
+  grid-template-rows: 240px 1fr;
   height: 400px;
   width: 100%;
   border-radius: 20px;
@@ -44,7 +38,7 @@ const htmlContent = useMarkdown(rawContent);
 }
 
 .images {
-  height: 60%;
+  height: 100%;
   width: 100%;
 }
 
@@ -56,14 +50,35 @@ const htmlContent = useMarkdown(rawContent);
   border-radius: 10px;
 }
 
-.card-text {
+content-wrapper {
   font-family: "ZhouFangRi", sans-serif;
   padding: 24px;
   overflow: auto;
-  color: #fcfcfc;
-  display: flex;
+  min-height: 0px;
   flex-direction: column;
-  justify-content: center;
+}
 
+.name-text {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.md-text {
+  text-align: left;
+  font-size: 14px;
+  padding-left: 24px;
+}
+
+.md-text :deep(p) {
+  margin: 16px 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.md-text :deep(li) {
+  margin-bottom: 8px;
+}
+
+.md-text :deep(u1) {
+  margin: 16px 0;
 }
 </style>
