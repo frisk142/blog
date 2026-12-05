@@ -3,6 +3,11 @@
     <div class="images">
       <img :src="ProFile.Profile_img" alt="About Image">
     </div>
+
+    <div class="avatar">
+      <img :src="ProFile.avatar" alt="Avatar Image">
+    </div>
+
     <div class="content-wrapper">
       <div v-html="htmlContent" class="md-text"></div>
     </div>
@@ -29,6 +34,7 @@ const htmlContent = useMarkdown(rawContent);
 <style scoped>
 .about-card {
   display: grid;
+  position: relative;
   grid-template-rows: 240px 1fr;
   height: 400px;
   width: 100%;
@@ -48,9 +54,26 @@ const htmlContent = useMarkdown(rawContent);
   object-fit: cover;
   display: block;
   border-radius: 10px;
+  
 }
 
-content-wrapper {
+.avatar {
+  position: absolute;
+  height: 100px;
+  width: 100px;
+  top: 190px;
+  left: 20px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.content-wrapper {
   font-family: "ZhouFangRi", sans-serif;
   padding: 24px;
   overflow: auto;
@@ -64,9 +87,9 @@ content-wrapper {
 }
 
 .md-text {
+  padding-top: 60px;
   text-align: left;
   font-size: 14px;
-  padding-left: 24px;
 }
 
 .md-text :deep(p) {
@@ -78,7 +101,7 @@ content-wrapper {
   margin-bottom: 8px;
 }
 
-.md-text :deep(u1) {
+.md-text :deep(ul) {
   margin: 16px 0;
 }
 </style>
