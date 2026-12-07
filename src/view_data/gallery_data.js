@@ -1,18 +1,18 @@
 import { galleryConfig } from '@/config/gallery_config.js'
 
-const allImageModules = import.meta.glob('@/assets/Images/gallery_images/*.{jpg,png,jpeg,webp}',{
+const allImageModules = import.meta.glob('@/assets/Images/gallery_images/**/*.{jpg,png,jpeg,webp}',{
     eager: true,
     import: 'default'
 });
 
-const allImagesArray = Object.values(allImageModules)
 
-export const galleryAlbums = galleryConfig.map((config, index) => {
-    const startIdx = index * 3
-    const albumImages = allImagesArray.slice(startIdx, startIdx + 3) 
+export const galleryAlbums = galleryConfig.map((galleryConfig) => {
+    const albumImages = Object.entries(allImageModules)
+    .filter(([path,_]) => path.includes(`${galleryConfig.folder}`))
+    .map(([_, imgUrl]) => imgUrl)
 
     return {
-        ...config,
+      ...galleryConfig,
         coverImages: [
             albumImages[0] || '',
             albumImages[1] || albumImages[0] || '',
@@ -20,8 +20,12 @@ export const galleryAlbums = galleryConfig.map((config, index) => {
         ],
         allImages: albumImages
     }  
+    
 })
 
 export const getAlbumDetail = (id) => {
     return galleryAlbums.find(album => album.id === id) || null
 }
+
+console.log("galleryAlbums", galleryAlbums)
+console.log("allImageModules", allImageModules)
