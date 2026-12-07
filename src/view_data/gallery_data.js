@@ -1,42 +1,27 @@
-const galleryimages = import.meta.glob('@/assets/Images/gallery_images/*.{jpg,png,jpeg,webp}',{
+import { galleryConfig } from '@/config/gallery_config.js'
+
+const allImageModules = import.meta.glob('@/assets/Images/gallery_images/*.{jpg,png,jpeg,webp}',{
     eager: true,
     import: 'default'
 });
 
-const allLocalImages = Object.values(galleryimages)
+const allImagesArray = Object.values(allImageModules)
 
-export const galleryAlbums = [
-    {
-        id: 'nanchang',
-        title: '青春是一场梦',
-        desc: '我们还有很长的一段路无法游向新的地平线，直到你有勇气告别海岸。 -威廉·福克纳-',
-        coverImages: [
-            allLocalImages[0] || '',
-            allLocalImages[1] || allLocalImages[0] || '',
-            allLocalImages[2] || allLocalImages[0] || '',
-        ],
-        allImages: allLocalImages
-    },
+export const galleryAlbums = galleryConfig.map((config, index) => {
+    const startIdx = index * 3
+    const albumImages = allImagesArray.slice(startIdx, startIdx + 3) 
 
-    {
-        id: 'shanhai',
-        title: 'xxxxx',
-        desc: 'xxxxx',
+    return {
+        ...config,
         coverImages: [
-            allLocalImages[0] || '',
-            allLocalImages[1] || allLocalImages[0] || '',
-            allLocalImages[2] || allLocalImages[0] || '',
+            albumImages[0] || '',
+            albumImages[1] || albumImages[0] || '',
+            albumImages[2] || albumImages[0] || '',
         ],
-        allImages: allLocalImages
-    },
-]
+        allImages: albumImages
+    }  
+})
 
 export const getAlbumDetail = (id) => {
     return galleryAlbums.find(album => album.id === id) || null
 }
-
-// const galleryimglist = Object.values(galleryimages)
-// const Fan_count = 3
-// const fanImages = galleryimglist.slice(0, Fan_count)
-// export default fanImages
-// console.log(fanImages)
