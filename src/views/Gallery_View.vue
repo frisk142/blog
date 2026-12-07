@@ -1,7 +1,16 @@
 <template>
   <div class="page">
-    <gallery-cover @click="goToDatail()" v-bind="galleryconfig" />
-    <gallery-cover v-bind="galleryconfig_1"/>
+    <gallery-cover
+    v-for="album in galleryAlbums"
+    :key="album.id"
+    :images="album.coverImages"
+    :title="album.title"
+    :desc="album.desc"
+    width="600px"
+    height="500px"
+    padding="60px"
+    @click="goToDetail(album)" 
+    />
   </div>
 </template>
 
@@ -11,42 +20,30 @@ import { galleryAlbums } from '@/view_data/gallery_data';
 import { useRouter } from 'vue-router';
 
 const router = useRouter()
-const albumCover = galleryAlbums[0]
 
 defineOptions({
   name: 'TestView'
 });
 
-const goToDatail = () =>{
+const goToDetail = (album) =>{
   console.log("gotoDatail已触发")
   router.push({
     name: 'Gallerydetail',
-    params: { id: albumCover.id }
+    params: { id: album.id }
   })
 }
 
-const galleryconfig = {
-  width: '600px',
-  height: '500px',
-  images: albumCover.coverImages,
-  title: albumCover.title,
-  desc: albumCover.desc,
-}
-
-const galleryconfig_1 = {
-  width: '600px',
-  height: '500px'
-}
 </script>
 
 
 <style scoped>
 .page {
   display: grid;
-  margin: 0;
-  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+  gap: 20px;
+  padding: 20px;
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .frame {
