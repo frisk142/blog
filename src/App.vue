@@ -25,28 +25,35 @@ import {ref, onMounted, onUnmounted} from 'vue'
 import BackgroundFx from './components/BackgroundFx.vue'
 
 const isVisible = ref(false)
+let lastScrollTop = 0
 
-const TRIGGER_ZONE = 60
 
-const isHovering = ref(false)
 
-const handleMouseMove = (event) => {
-  if (isHovering.value) {
+const handleScroll = () => {
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop
+
+  if (scrollTop <= 10) {
     isVisible.value = true
-     console.log("isHovering.value:", isHovering.value)
+    lastScrollTop = scrollTop
     return
   }
-  isVisible.value = event.clientY <= TRIGGER_ZONE
-  console.log("isVisible.value:", isVisible.value)
 
+  if (scrollTop > lastScrollTop) {
+    isVisible.value = false
+  } else {
+    isVisible.value = true
+  }
+  lastScrollTop = scrollTop
 }
 
+
+
 onMounted(() => {
-  document.addEventListener('mousemove', handleMouseMove)
+  window.addEventListener("scroll", handleScroll)
 })
 
 onUnmounted(() => {
-  document.removeEventListener('mousemove', handleMouseMove)
+  window.addEventListener("scroll", handleScroll)
 })
 
 
