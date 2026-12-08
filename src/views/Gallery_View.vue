@@ -8,7 +8,6 @@
     :desc="album.desc"
     width="600px"
     height="500px"
-    padding="60px"
     @click="goToDetail(album)" 
     />
   </div>
@@ -39,7 +38,7 @@ const goToDetail = (album) =>{
 <style scoped>
 .page {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); 
   gap: 20px;
   padding: 20px;
   width: 100vw;
