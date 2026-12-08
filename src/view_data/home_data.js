@@ -1,11 +1,11 @@
 
-const BlogImagesModules = import.meta.glob("@/assets/Images/blog_images/*.{png,jpg,jpeg,webp}",{ eager: true })
-const BlogImagesOneModules = import.meta.glob("@/assets/Images/blog_imagesone/*.{png,jpg,jpeg,webp}",{ eager: true })
-const ShowImagesModules = import.meta.glob("@/assets/Images/show_images/*.{png,jpg,jpeg,webp}",{ eager: true })
+const BlogImagesModules = import.meta.glob("@/assets/Images/blog_Images/*.{png,jpg,jpeg,webp}",{ eager: true, import: 'default' })
+const BlogImagesOneModules = import.meta.glob("@/assets/Images/blog_imagesone/*.{png,jpg,jpeg,webp}",{ eager: true, import: 'default' })
+const ShowImagesModules = import.meta.glob("@/assets/Images/show_images/*.{png,jpg,jpeg,webp}",{ eager: true, import: 'default' })
 const ShowImgMdFileModules = import.meta.glob('@/content/posts/*.md', { eager:true , query: '?raw', import: 'default'})
 const BlogImgoneMdFileModules = import.meta.glob('@/content/posts-2/*.md',{ eager:true , query: '?raw', import: 'default'})
 
-const getImages = (modules) => Object.values(modules).map(m => m.default)
+const getImages = (modules) => Object.values(modules)
 const getMds = (modules, imgList, type) => Object.entries(modules).map(([path, content], index) => ({
   slug: path.split('/').pop().replace(".md", ""),
   type: type,
