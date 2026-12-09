@@ -1,6 +1,14 @@
 <template> 
  <BackgroundFx/>
   <div class="app-container">
+    <transition name="fade">
+      <div v-if="isRouteLoading" class="global_loading">
+        <div class="loader"></div>
+        <div class="loading-text">正在沉入海底...</div>
+      </div>
+    </transition>
+
+
    <div class="app-wrap">
      <nav
      :class="{ visible: isVisible }">
@@ -18,16 +26,16 @@
      </router-view>
    </div>
   </div>
-  </template>
+</template>
 
 <script setup>
 import {ref, onMounted, onUnmounted} from 'vue'
 import BackgroundFx from './components/BackgroundFx.vue'
+import { isRouteLoading } from './router/index.js'
 
 const isVisible = ref(false)
+
 let lastScrollTop = 0
-
-
 
 const handleScroll = () => {
   const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop
@@ -46,14 +54,12 @@ const handleScroll = () => {
   lastScrollTop = scrollTop
 }
 
-
-
 onMounted(() => {
   window.addEventListener("scroll", handleScroll)
 })
 
 onUnmounted(() => {
-  window.addEventListener("scroll", handleScroll)
+  window.removeEventListener("scroll", handleScroll)
 })
 
 
@@ -152,6 +158,55 @@ nav.visible {
   opacity: 0;
   transform: translateY(-20px);
 }
+
+
+.global-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.loading-text {
+  color: #00f3ff;
+  font-family: "ZhouFangRi", sans-serif;
+  letter-spacing: 2px;
+  font-size: 16px;
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(0, 243, 255, 0.3);
+  border-top-color: #00f3ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
 
 *{
   scrollbar-width: thin;
