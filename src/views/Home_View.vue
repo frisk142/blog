@@ -27,6 +27,15 @@
             </div>
           </div>
            <img :src="currentShowData.showImg" alt="ShowImages" class="img-show" :class="{ blurAnim: ShowImgBlur }" />
+           <div class="indicator-dots">
+            <span
+             v-for="(item, index) in ShowImg_MdFile_List"
+             :key="index"
+             class="dot"
+             :class="{ active: ShowImgIndex === index }"
+             @click.stop="ShowImgIndex = index"
+             ></span>
+           </div>
          </BlogLinecard>
        </div>
 
@@ -49,7 +58,16 @@
               {{ currentBlogImgMdData.md.slug }}
             </div>
           </div>
-            <img :src="currentBlogImgMdData.BlogImgone" alt="blogcard" class="img-show" :class="{ blurAnim: BlogImgMdBlur }"  >
+            <img :src="currentBlogImgMdData.BlogImgone" alt="blogcard" class="img-show" :class="{ blurAnim: BlogImgMdBlur }">
+            <div class="indicator-dots">
+              <span
+              v-for="(item, index) in BlogImgOne_MdFile_List"
+              :key="index"
+              class="dot"
+              :class="{ active: BlogImgOneIndex === index }"
+              @click.stop = "BlogImgOneIndex = index">
+              </span>
+            </div>
         </BlogLinecard>
        </div>
       </div>
@@ -315,6 +333,32 @@ const githubLinkconfig = {
 
  .font-text {
   font-family: 'ZhouFangRi', sans-serif;
+ }
+
+ .indicator-dots {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 20;
+ }
+
+ .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: all 0.4s ease;
+  cursor: pointer;
+ }
+
+ .dot.active {
+  background-color: aquamarine;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+  width: 20px;
+  border-radius: 4px;
  }
  
 @media (max-width: 768px) {
