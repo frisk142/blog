@@ -6,12 +6,21 @@ const ShowImgMdFileModules = import.meta.glob('@/content/posts/*.md', { eager:tr
 const BlogImgoneMdFileModules = import.meta.glob('@/content/posts-2/*.md',{ eager:true , query: '?raw', import: 'default'})
 
 const getImages = (modules) => Object.values(modules)
-const getMds = (modules, imgList, type) => Object.entries(modules).map(([path, content], index) => ({
-  slug: path.split('/').pop().replace(".md", ""),
-  type: type,
-  content: content,
-  cover: imgList[index % imgList.length] || ''
-}))
+const getMds = (modules, imgList, type) => Object.entries(modules).map(([path, content], index) => {
+
+  const dateMatch = content.match(/date:\s*['"]?([\d-]+)['"]?/)
+  const dateStr = dateMatch ? dateMatch[1] : '未知日期' 
+
+  return {
+    slug: path.split('/').pop().replace(".md", ""),
+    type: type,
+    content: content,
+    cover: imgList[index % imgList.length] || '',
+    date: dateStr
+  }
+})
+
+
    
 export const ShowImgList = getImages(ShowImagesModules)
 export const BlogImgList = getImages(BlogImagesModules)
@@ -41,3 +50,7 @@ export const BlogImgOne_MdFile_List = Array.from({ length: BlogmaxLen }).map((_,
   BlogImgone: BlogImgOneList[index % BlogImgOneList.length] || '',
   md: BlogImgOneMdList[index % BlogImgOneMdList.length] || null,
 }))
+
+export const AllArticles = [...ShowImgList, ...BlogImgOneMdList].sort((a,b) => {
+  return (b.date || "").localeCompare(a.date || "")
+})
