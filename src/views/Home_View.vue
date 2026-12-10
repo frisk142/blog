@@ -27,14 +27,20 @@
             </div>
           </div>
            <img :src="currentShowData.showImg" alt="ShowImages" class="img-show" :class="{ blurAnim: ShowImgBlur }" />
-           <div class="indicator-dots">
-            <span
-             v-for="(item, index) in ShowImg_MdFile_List"
-             :key="index"
-             class="dot"
-             :class="{ active: ShowImgIndex === index }"
-             @click.stop="ShowImgIndex = index"
-             ></span>
+             <div class="bottom-indicator-wrap">
+              <div class="date-badge" v-if="currentShowData.md?.date">
+                {{ currentShowData.md.date }}
+              </div>
+              <div class="indicator-dots">
+                <span
+                 v-for="(item, index) in ShowImg_MdFile_List"
+                 :key="index"
+                 class="dot"
+                 :class="{ active: ShowImgIndex === index }"
+                 @click.stop="ShowImgIndex = index"
+                >
+                </span>
+             </div>
            </div>
          </BlogLinecard>
        </div>
@@ -59,18 +65,23 @@
             </div>
           </div>
             <img :src="currentBlogImgMdData.BlogImgone" alt="blogcard" class="img-show" :class="{ blurAnim: BlogImgMdBlur }">
-            <div class="indicator-dots">
-              <span
-              v-for="(item, index) in BlogImgOne_MdFile_List"
-              :key="index"
-              class="dot"
-              :class="{ active: BlogImgOneIndex === index }"
-              @click.stop = "BlogImgOneIndex = index">
-              </span>
-            </div>
+              <div class="bottom-indicator-wrap">
+                <div class="date-badge" v-if="currentBlogImgMdData.md?.date">
+                  {{ currentBlogImgMdData.md.date }}
+                <div class="indicator-dots">
+                  <span
+                  v-for="(item, index) in BlogImgOne_MdFile_List"
+                  :key="index"
+                  class="dot"
+                  :class="{ active: BlogImgOneIndex === index }"
+                  @click.stop = "BlogImgOneIndex = index">
+                  </span>
+                </div>
+              </div>
+             </div>
         </BlogLinecard>
        </div>
-      </div>
+      </div>  
     </div>
    </div> 
 </div>
@@ -243,7 +254,6 @@ const githubLinkconfig = {
   grid-template-rows: 350px;
   gap: 1.25rem;
  }
-
  
  .row-b-right{
   display:grid;
@@ -344,6 +354,29 @@ const githubLinkconfig = {
   gap: 8px;
   z-index: 20;
  }
+
+.bottom-indicator-wrap {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 20;
+}
+
+.date-badge {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  color: #00f3ff;
+  font-family: 'ZhouFangRi', sans-serif;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+  letter-spacing: 1px;
+}
 
  .dot {
   width: 8px;
