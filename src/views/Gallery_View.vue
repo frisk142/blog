@@ -1,5 +1,6 @@
 <template>
   <div class="page">
+   <button class="back-btn" @click="$router.back()">←返回</button>
     <gallery-cover
     v-for="album in galleryAlbums"
     :key="album.id"
@@ -43,6 +44,23 @@ const goToDetail = (album) =>{
   padding: 40px;
   width: 100vw;
   min-height: 100vh;
+}
+
+.back-btn {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+  z-index: 3;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .frame {
