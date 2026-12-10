@@ -31,6 +31,7 @@
               <div class="date-badge" v-if="currentShowData.md?.date">
                 {{ currentShowData.md.date }}
               </div>
+             </div>
               <div class="indicator-dots">
                 <span
                  v-for="(item, index) in ShowImg_MdFile_List"
@@ -40,7 +41,6 @@
                  @click.stop="ShowImgIndex = index"
                 >
                 </span>
-             </div>
            </div>
          </BlogLinecard>
        </div>
@@ -68,6 +68,8 @@
               <div class="bottom-indicator-wrap">
                 <div class="date-badge" v-if="currentBlogImgMdData.md?.date">
                   {{ currentBlogImgMdData.md.date }}
+                </div>
+              </div>
                 <div class="indicator-dots">
                   <span
                   v-for="(item, index) in BlogImgOne_MdFile_List"
@@ -77,8 +79,6 @@
                   @click.stop = "BlogImgOneIndex = index">
                   </span>
                 </div>
-              </div>
-             </div>
         </BlogLinecard>
        </div>
       </div>  
@@ -357,8 +357,8 @@ const githubLinkconfig = {
 
 .bottom-indicator-wrap {
   position: absolute;
-  bottom: 20px;
-  right: 24px;
+  bottom: 60px;
+  left: 13px;
   display: flex;
   align-items: center;
   gap: 16px;
