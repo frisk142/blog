@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import HomeView from '@/views/Home_View.vue'
 
 export const isRouteLoading = ref(false)
+let loadingtimer = null
 
 const routes = [
   { path: '/',
@@ -54,12 +55,17 @@ const router = createRouter({
 
 
 router.beforeEach((to, from, next) => {
+  if (loadingtimer) clearTimeout (loadingtimer)
   isRouteLoading.value = true
-  next()
+  setTimeout(() => {
+    next()
+  },50)
 })
 
 router.afterEach(() => {
-  isRouteLoading.value = false
+  loadingtimer = setTimeout (() => {
+    isRouteLoading.value = false
+  },600)
 })
 
 router.onError(() => {
