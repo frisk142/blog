@@ -38,9 +38,9 @@ const goToDetail = (album) =>{
 <style scoped>
 .page {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); 
+  grid-template-columns: repeat(auto-fill, minmax(400px, 0.5fr)); 
   gap: 20px;
-  padding: 20px;
+  padding: 40px;
   width: 100vw;
   min-height: 100vh;
 }
