@@ -164,7 +164,7 @@ const avatarconfig = {
   height: '120px',
   bgUrl: ProFile.avatar,
   left: '0px',
-  borderRadius: '10%'
+  borderRadius: '20px',
 }
 
 const biliLInkCardconfig = {
@@ -197,7 +197,6 @@ const githubLinkconfig = {
   background-repeat: no-repeat;
   background-attachment: fixed;
  }
-
 
  ::-webkit-scrollbar-track{
   background-color: rgba(255,255,255,0.1);
