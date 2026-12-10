@@ -1,20 +1,22 @@
 <template> 
  <BackgroundFx/>
   <div class="app-container">
+   <Teleport to="body">
     <transition name="fade">
-      <div v-if="isRouteLoading" class="global_loading">
+      <div v-if="isRouteLoading" class="global-loading">
         <div class="loader"></div>
         <div class="loading-text">正在沉入海底...</div>
       </div>
     </transition>
+   </Teleport>
 
 
    <div class="app-wrap">
      <nav
      :class="{ visible: isVisible }">
        <router-link to = "/">首页</router-link>
-       <router-link to = "/test">组件测试页</router-link>
        <router-link to = "/about">关于</router-link>
+       <router-link to = "/ArticleList">文章</router-link>
      </nav>
     
      <router-view v-slot="{ Component }">
@@ -33,7 +35,7 @@ import {ref, onMounted, onUnmounted} from 'vue'
 import BackgroundFx from './components/BackgroundFx.vue'
 import { isRouteLoading } from './router/index.js'
 
-const isVisible = ref(false)
+const isVisible = ref(true)
 
 let lastScrollTop = 0
 
