@@ -1,25 +1,26 @@
 <template>
-   <div class="post-layout">
-    <div class="row-a" v-if="article">
-     <BlogLinecard v-bind="BlogLinecardconfig">
-      <img class="showimg" :src="coverImg" alt="文章封面" v-if="coverImg" />
-       <div class="post-detail">
-           <h1>{{ title }}</h1>
-           <div class="content" v-html="htmlContent"></div>
+  <div class="post-layout">
+   <button class="back-btn" @click="$router.back()"> ←返回 </button>
+     <div class="row-a" v-if="article">
+      <BlogLinecard v-bind="BlogLinecardconfig">
+       <img class="showimg" :src="coverImg" alt="文章封面" v-if="coverImg" />
+        <div class="post-detail">
+            <h1>{{ title }}</h1>
+            <div class="content" v-html="htmlContent"></div>
+        </div>
+       </BlogLinecard>
+       <div class="right-sidebar">
+        <MusicPlayer v-bind="musicconfig"/>
+        <profileComponent v-bind="profilecardconfig"/>
        </div>
-      </BlogLinecard>
-      <div class="right-sidebar">
-       <MusicPlayer v-bind="musicconfig"/>
-       <profileComponent v-bind="profilecardconfig"/>
-      </div>
-    </div>
+     </div>
 
 
-    <div v-else class="not-found">
-        <p>文章不存在，可能已被删除或移至其他位置。</p>
-        <button @click="$router.push('/')">返回首页</button>
-    </div>
- </div>
+     <div v-else class="not-found">
+         <p>文章不存在，可能已被删除或移至其他位置。</p>
+         <button @click="$router.push('/')">返回首页</button>
+     </div>
+  </div>
 </template>
 
 <script setup>
@@ -142,6 +143,23 @@ console.log ("当前文章数据:", article.value)
 
 .font-tetx {
     font-family: 'ZhouFangRi', sans-serif;
+}
+
+.back-btn {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+  z-index: 3;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
 }
 
 @media (max-width: 1000px) {
