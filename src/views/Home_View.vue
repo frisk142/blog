@@ -358,7 +358,7 @@ const githubLinkconfig = {
 .bottom-indicator-wrap {
   position: absolute;
   bottom: 60px;
-  left: 13px;
+  left: 10px;
   display: flex;
   align-items: center;
   gap: 16px;
