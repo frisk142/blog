@@ -45,6 +45,12 @@ const routes = [
     name: 'NotFound',
     component: () => import('@/views/NotFound_view.vue')
 
+  },
+
+  {
+    path: '/ArticleList',
+    name: 'ArticleList',
+    component: () => import("@/views/ArticleList_view.vue")
   }
 
 ]
