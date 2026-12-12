@@ -10,7 +10,6 @@ let ctx
 let animationId
 let particles = []
 
-// 萤火虫的颜色，稍微偏一点点黄绿，更有真实感
 const Color = '180, 255, 150' 
 
 const resize = () => {
