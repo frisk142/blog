@@ -17,7 +17,7 @@
         </div>
         <div class="info">
           <h2>{{ article.slug }}</h2>
-          <p class="type-tag">{{ article.type === 'posts' ? '随笔' : '技术' }}</p>
+          <p class="type-tag">{{ article.type === 'posts, posts-2' ? '随笔' : '技术' }}</p>
         </div>
       </div>
     </div>
