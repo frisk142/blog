@@ -19,7 +19,7 @@
       </div>
 
       <div class="row-b">
-       <div class = "ShowImages" @click="goToArticle(currentShowData.md?.slug, 'posts')">
+       <div class = "ShowImages" @click="goToArticle(currentShowData.md?.slug, 'essay')">
          <BlogLinecard fill style = "padding: 0.25rem; ">
           <div class="img-text-stand">
             <div class="custom-font-text-stand"> 
@@ -57,7 +57,7 @@
          </BlogLinecard> 
         </div>
 
-       <div class="blogcard"  @click="goToArticle(currentBlogImgMdData.md?.slug, 'posts-2') ">
+       <div class="blogcard"  @click="goToArticle(currentBlogImgMdData.md?.slug, 'tech') ">
         <BlogLinecard fill style="padding: 0.25rem; position: relative">
           <div class="img-text">
             <div class="custom-font-text">
@@ -357,7 +357,7 @@ const githubLinkconfig = {
 
 .bottom-indicator-wrap {
   position: absolute;
-  bottom: 60px;
+  bottom: 50px;
   left: 10px;
   display: flex;
   align-items: center;
@@ -396,7 +396,8 @@ const githubLinkconfig = {
  
 @media (max-width: 768px) {
   .home-layout { padding: 100px 1rem 1rem; }
-  .row-a, .row-b, .row-c, .row-b-right{
+  
+  .row-a, .row-b, .row-c {
     grid-template-columns: 1fr;
   }
 
@@ -407,14 +408,31 @@ const githubLinkconfig = {
 
   .row-b-right {
     grid-column: auto;
+    grid-template-rows: auto; 
+    gap: 20px;
   }
 
-  .row-b > * {
-    height: auto;
-    width: auto;
+  .ShowImages {
+    height: 200px; 
+  }
+
+  .blog, .blogcard {
+    height: 200px; 
+  }
+
+
+  .img-show {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .custom-font-text {
+    top: 150px;
   }
 
 }
+
+
 
 </style>
 
