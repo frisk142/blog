@@ -1,3 +1,4 @@
+const DEFAULT_COVER = '/images/03.jpg'
 
 const BlogImagesModules = import.meta.glob("@/assets/Images/blog_Images/*.{png,jpg,jpeg,webp}",{ eager: true, import: 'default' })
 const BlogImagesOneModules = import.meta.glob("@/assets/Images/blog_imagesone/*.{png,jpg,jpeg,webp}",{ eager: true, import: 'default' })
@@ -16,7 +17,7 @@ const getMds = (modules, imgList, type) => Object.entries(modules).map(([path, c
     slug: path.split('/').pop().replace(".md", ""),
     type: type,
     content: content,
-    cover: imgList[index % imgList.length] || '',
+    cover: imgList[index % imgList.length] || DEFAULT_COVER,
     date: dateStr
   }
 })
@@ -32,16 +33,16 @@ const BlogmaxLen = Math .max(BlogImgOneList.length, techMdList.length)
 const BlogImgmaxLen = Math.max(BlogImgList.length)
 
 export const Blog_Img_List = Array.from({ length: BlogImgmaxLen }).map((_, index) => ({
-  BlogImg: BlogImgList[index % BlogImgList.length] || '',
+  BlogImg: BlogImgList[index % BlogImgList.length] || DEFAULT_COVER,
 }))
 
 export const ShowImg_MdFile_List = Array.from({ length: ShowmaxLen }).map((_, index) => ({
-  showImg: ShowImgList[index % ShowImgList.length] || '',
+  showImg: ShowImgList[index % ShowImgList.length] || DEFAULT_COVER,
   md: essayMdList[index % essayMdList.length] || null
 }))
 
 export const BlogImgOne_MdFile_List = Array.from({ length: BlogmaxLen }).map((_, index) => ({
-  BlogImgone: BlogImgOneList[index % BlogImgOneList.length] || '',
+  BlogImgone: BlogImgOneList[index % BlogImgOneList.length] || DEFAULT_COVER,
   md: techMdList[index % techMdList.length] || null,
 }))
 
