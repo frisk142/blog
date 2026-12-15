@@ -10,7 +10,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-//获取网页内容，
 const props = defineProps({ 
     fetchApi:{
         type: Function,

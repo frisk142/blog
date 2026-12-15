@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { computed } from 'vue';
 import BlogCard from '../components/Blog-Card.vue';
 import { profilePosts } from '@/view_data/profile_data.js';
 import { useMarkdown } from '@/composables/useMarkdown.js';

@@ -35,6 +35,5 @@ const profileconfig = {
   padding: 0;
   width: 100vw;
   height: 100vh;
-  /* 移除 z-index: -1 */
 }
 </style>

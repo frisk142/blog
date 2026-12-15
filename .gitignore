@@ -55,3 +55,27 @@ dist-ssr/
 .vite/
 .vercel
 .env*
+src/content/profile_posts/about.md
+
+# images
+src/assets/Images/show_images/*
+src/assets/Images/blog_Images/*
+src/assets/Images/blog_imagesone/*
+src/assets/Images/gallery_images/*
+src/assets/Images/avater_images/*
+src/assets/Images/Profile_images/*
+
+!src/assets/Images/gallery_images/test
+
+# mdfile
+
+src/content/essay/*
+src/content/profile_posts/*
+src/content/tech/*
+
+!src/content/essay/demo.md
+!src/content/profile_posts/test.md
+!src/content/tech/test.md
+
+# config
+src/config/gallery_config.js
