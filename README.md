@@ -1,66 +1,27 @@
-# my-blog
+## 博客框架
 
-This template should help get you started developing with Vue 3 in Vite.
+一个基于 Vue 3 + Vite 从零手敲的个人博客 / 开源前端模板。
 
-## Recommended IDE Setup
+## ✨ 特性
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+赛博朋克毛玻璃 UI + Canvas 萤火虫粒子背景
+全局唯一音乐播放器（Composable 单例，切页面不断歌）
+Markdown 文章自动扫描与渲染（`import.meta.glob` + `markdown-it`）
+相册封面扇形叠放 + 详情页瀑布流 + 动态数据流清洗
+路由懒加载 + 全局 Loading 动画 + 首屏 HTML 兜底动画
+移动端适配 + 滑动显隐导航栏
+数据与视图分离：配置、文章、图片均可替换
 
-## Recommended Browser Setup
+## 🛠️ 技术栈
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Vue 3 (`<script setup>`)
+- Vue Router
+- Vite
+- markdown-it
+- 原生 CSS Grid / Flex / Canvas
 
-## Customize configuration
+## 🚀 本地运行
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
-
-```sh
-npm run test:e2e:dev
-```
-
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
-
-```sh
-npm run build
-npm run test:e2e
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
