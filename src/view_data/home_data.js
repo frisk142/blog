@@ -28,8 +28,17 @@ export const BlogImgOneList = getImages(BlogImagesOneModules)
 export const essayMdList = getMds(essayMdFileModules, ShowImgList, 'essay')
 export const techMdList = getMds(techMdFileModules, BlogImgOneList, 'tech')
 
-const ShowmaxLen = Math.max(ShowImgList.length, essayMdList.length)
-const BlogmaxLen = Math .max(BlogImgOneList.length, techMdList.length)
+let visibleEssayMdList = [...essayMdList]
+let visibleTechMdList = [...techMdList]
+
+if (import.meta.env.VITE_HIDE_DEMO === 'true') {
+  const isDemo = (item) => item.slug === 'test' || item.slug === 'demo'
+  visibleEssayMdList = visibleEssayMdList.filter(item => !isDemo(item))
+  visibleTechMdList = visibleTechMdList.filter(item => !isDemo(item))
+}
+
+const ShowmaxLen = Math.max(ShowImgList.length, visibleEssayMdList.length)
+const BlogmaxLen = Math .max(BlogImgOneList.length, visibleTechMdList.length)
 const BlogImgmaxLen = Math.max(BlogImgList.length)
 
 export const Blog_Img_List = Array.from({ length: BlogImgmaxLen }).map((_, index) => ({
@@ -38,12 +47,12 @@ export const Blog_Img_List = Array.from({ length: BlogImgmaxLen }).map((_, index
 
 export const ShowImg_MdFile_List = Array.from({ length: ShowmaxLen }).map((_, index) => ({
   showImg: ShowImgList[index % ShowImgList.length] || DEFAULT_COVER,
-  md: essayMdList[index % essayMdList.length] || null
+  md: visibleEssayMdList[index % visibleEssayMdList.length] || null
 }))
 
 export const BlogImgOne_MdFile_List = Array.from({ length: BlogmaxLen }).map((_, index) => ({
   BlogImgone: BlogImgOneList[index % BlogImgOneList.length] || DEFAULT_COVER,
-  md: techMdList[index % techMdList.length] || null,
+  md: visibleTechMdList[index % visibleTechMdList.length] || null,
 }))
 
 export const getArticleData = (type, slug) => {
