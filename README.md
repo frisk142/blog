@@ -20,6 +20,42 @@ Markdown 文章自动扫描与渲染（`import.meta.glob` + `markdown-it`）
 - markdown-it
 - 原生 CSS Grid / Flex / Canvas
 
+## 配置说明
+
+src/config/ProFile.js：站点个人信息、头像、社交链接
+
+src/config/gallery_config.js：相册配置（id、标题、描述、对应图片文件夹）
+
+src/content/essay/：随笔 Markdown
+
+src/content/tech/：技术文章 Markdown
+
+src/content/profile_posts/：关于页 Markdown
+
+src/assets/Images/：对应图片目录
+
+图片和文章会自动通过 import.meta.glob 扫描。缺少个人内容时会回退到默认占位图与示例数据。
+
+## 项目主要结构
+
+src/
+
+  assets/       静态资源与图片
+  
+  components/   通用组件
+  
+  composables/  组合式函数（音乐、Markdown 等）
+  
+  config/       站点与相册配置
+  
+  content/      Markdown 内容
+  
+  router/       路由配置
+  
+  view_data/    数据流清洗层
+  
+  views/        页面视图
+
 ## 🚀 本地运行
 
 ```bash
